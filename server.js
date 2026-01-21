@@ -17,11 +17,50 @@ app.use(express.static('public'));
 const DATA_DIR = path.join(__dirname, 'data');
 const SETTINGS_FILE = path.join(DATA_DIR, 'settings.json');
 const PROGRESS_FILE = path.join(DATA_DIR, 'progress.json');
+const SERVER_PRODUCTS_FILE = path.join(DATA_DIR, 'server-products.json');
+const FOREIGN_TRADE_FILE = path.join(DATA_DIR, 'foreign-trade.json');
+const ALIBABA_OPERATION_FILE = path.join(DATA_DIR, 'alibaba-operation.json');
+
+function loadJson(filePath, fallback, label) {
+  try {
+    if (!fs.existsSync(filePath)) {
+      console.warn(`${label} file not found: ${filePath}`);
+      return fallback;
+    }
+    const raw = fs.readFileSync(filePath, 'utf8');
+    return JSON.parse(raw);
+  } catch (error) {
+    console.error(`Error loading ${label}:`, error);
+    return fallback;
+  }
+}
 
 // Load learning content
-const serverProducts = require('./data/server-products.json');
-const foreignTrade = require('./data/foreign-trade.json');
-const alibabaOperation = require('./data/alibaba-operation.json');
+let serverProducts = loadJson(SERVER_PRODUCTS_FILE, { products: {} }, 'server products');
+let foreignTrade = loadJson(FOREIGN_TRADE_FILE, { modules: {} }, 'foreign trade');
+let alibabaOperation = loadJson(ALIBABA_OPERATION_FILE, { modules: {} }, 'alibaba operation');
+
+function watchContentFile(filePath, label, onUpdate) {
+  let debounceTimer = null;
+  if (!fs.existsSync(filePath)) {
+    return;
+  }
+
+  fs.watch(filePath, (eventType) => {
+    if (eventType !== 'change' && eventType !== 'rename') {
+      return;
+    }
+
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => {
+      const updated = loadJson(filePath, null, label);
+      if (updated) {
+        onUpdate(updated);
+        console.log(`${label} updated from disk`);
+      }
+    }, 200);
+  });
+}
 
 // Initialize settings
 let settings = {
@@ -298,6 +337,18 @@ function setupCronJobs() {
   });
 }
 
+function setupContentWatchers() {
+  watchContentFile(SERVER_PRODUCTS_FILE, 'server products', (data) => {
+    serverProducts = data;
+  });
+  watchContentFile(FOREIGN_TRADE_FILE, 'foreign trade', (data) => {
+    foreignTrade = data;
+  });
+  watchContentFile(ALIBABA_OPERATION_FILE, 'alibaba operation', (data) => {
+    alibabaOperation = data;
+  });
+}
+
 // API Routes
 
 // Get settings
@@ -459,6 +510,7 @@ app.get('/api/search', (req, res) => {
 loadSettings();
 loadProgress();
 setupCronJobs();
+setupContentWatchers();
 
 app.listen(PORT, () => {
   console.log(`

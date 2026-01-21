@@ -4,7 +4,11 @@
     "server_memory": {
       "name": "Server Memory (服务器内存)",
       "name_en": "Server Memory",
-      "subcategories": ["DDR3", "DDR4", "DDR5"],
+      "subcategories": [
+        "DDR3",
+        "DDR4",
+        "DDR5"
+      ],
       "lessons": [
         {
           "id": "mem_001",
@@ -106,13 +110,60 @@
             "品牌": "Brand",
             "原厂": "OEM/Original Equipment Manufacturer"
           }
+        },
+        {
+          "id": "mem_006",
+          "title": "服务器内存技术参数详解",
+          "title_en": "Server Memory Specifications Deep Dive",
+          "content": "理解服务器内存的关键技术参数，有助于精准选型并避免兼容问题。",
+          "key_points": [
+            "容量与颗粒组织：如16Gb/32Gb颗粒决定单条容量上限",
+            "Rank与通道：1R/2R/4R影响内存控制器负载和性能",
+            "x4/x8位宽：x4颗粒更利于RAS纠错与稳定性",
+            "时序与延迟：CL、tRCD、tRP、tRAS影响响应时间",
+            "带宽计算：频率(MT/s) × 8字节 × 通道数",
+            "SPD与兼容：SPD记录参数，平台依赖BIOS正确识别"
+          ],
+          "english_terms": {
+            "颗粒组织": "DRAM Die Organization",
+            "位宽": "Device Width (x4/x8)",
+            "内存阶数": "Rank",
+            "时序": "Memory Timings",
+            "延迟": "CAS Latency (CL)",
+            "带宽": "Memory Bandwidth",
+            "SPD": "Serial Presence Detect"
+          }
+        },
+        {
+          "id": "mem_007",
+          "title": "服务器内存安装与故障排查",
+          "title_en": "Memory Population & Troubleshooting",
+          "content": "遵循内存插槽规则并掌握排障思路，能显著减少开机报错和性能下降。",
+          "key_points": [
+            "插槽顺序：优先填满主通道，保持对称配置",
+            "混插规则：频率/容量混插会以最低规格运行",
+            "QVL与兼容性：优先参考主板/服务器兼容清单",
+            "常见故障：MEM LED告警、无法开机、校验错误",
+            "排查步骤：单条测试→更换插槽→更新BIOS",
+            "日志检查：通过iDRAC/iLO查看内存错误记录"
+          ],
+          "english_terms": {
+            "插槽填充规则": "Memory Population Rules",
+            "兼容清单": "QVL (Qualified Vendor List)",
+            "告警": "Hardware Alert",
+            "单条测试": "Single DIMM Test",
+            "系统日志": "System Event Log (SEL)"
+          }
         }
       ]
     },
     "server_processor": {
       "name": "Server Processor (服务器处理器)",
       "name_en": "Server Processor",
-      "subcategories": ["CPU", "Heatsink and Fan"],
+      "subcategories": [
+        "CPU",
+        "Heatsink and Fan"
+      ],
       "lessons": [
         {
           "id": "cpu_001",
@@ -194,6 +245,71 @@
             "主动散热": "Active Cooling",
             "机箱": "Chassis"
           }
+        },
+        {
+          "id": "cpu_005",
+          "title": "服务器CPU关键参数解析",
+          "title_en": "Server CPU Key Specifications",
+          "content": "从核心数到PCIe通道数，关键参数直接决定服务器的性能与扩展能力。",
+          "key_points": [
+            "频率：基础频率与睿频/加速频率区别",
+            "缓存：L1/L2/L3缓存容量影响吞吐",
+            "TDP：功耗与散热设计的核心指标",
+            "内存通道：决定最大内存带宽与容量",
+            "PCIe通道数：影响NVMe和扩展卡数量",
+            "插槽与代际：LGA3647/LGA4189/SP3/SP5等"
+          ],
+          "english_terms": {
+            "基础频率": "Base Frequency",
+            "睿频": "Turbo Boost",
+            "加速频率": "Boost Clock",
+            "缓存": "Cache",
+            "功耗": "TDP (Thermal Design Power)",
+            "内存通道": "Memory Channels",
+            "PCIe通道": "PCIe Lanes",
+            "插槽": "Socket"
+          }
+        },
+        {
+          "id": "cpu_006",
+          "title": "CPU选型与平台兼容性",
+          "title_en": "CPU Selection & Platform Compatibility",
+          "content": "CPU选型需要综合考虑负载类型、平台代际与整机兼容性。",
+          "key_points": [
+            "工作负载：虚拟化/数据库/AI等对核心数和频率需求不同",
+            "主板芯片组：决定支持的CPU代数和功能",
+            "BIOS版本：新CPU需匹配最新固件",
+            "散热与电源：高TDP CPU需要更高等级散热器和电源",
+            "多路扩展：双路/四路平台对CPU型号有限制",
+            "内存支持：频率/容量/通道数受CPU限制"
+          ],
+          "english_terms": {
+            "工作负载": "Workload",
+            "固件": "Firmware/BIOS",
+            "多路平台": "Multi-socket Platform",
+            "兼容性": "Compatibility",
+            "散热": "Cooling"
+          }
+        },
+        {
+          "id": "cpu_007",
+          "title": "虚拟化与安全特性",
+          "title_en": "Virtualization & Security Features",
+          "content": "现代服务器CPU提供丰富的虚拟化和安全特性，提升资源利用率和数据安全。",
+          "key_points": [
+            "Intel VT-x/VT-d 与 AMD-V：硬件虚拟化支持",
+            "SR-IOV：为虚拟机提供近似直通性能",
+            "安全功能：SGX/TDX/SEV/SME等隔离机制",
+            "RAS：可靠性、可用性、可维护性特性",
+            "指令集：AVX2/AVX-512提升计算性能"
+          ],
+          "english_terms": {
+            "硬件虚拟化": "Hardware Virtualization",
+            "设备直通": "SR-IOV",
+            "安全加密虚拟化": "SEV (Secure Encrypted Virtualization)",
+            "可靠性": "RAS (Reliability, Availability, Serviceability)",
+            "指令集": "Instruction Set"
+          }
         }
       ]
     },
@@ -203,7 +319,14 @@
       "subcategories": {
         "HDD": {
           "name": "机械硬盘",
-          "types": ["2.5in SFF HDD", "3.5in LFF HDD", "MSA HDD", "3PAR HDD", "EMC HDD", "NetApp HDD"]
+          "types": [
+            "2.5in SFF HDD",
+            "3.5in LFF HDD",
+            "MSA HDD",
+            "3PAR HDD",
+            "EMC HDD",
+            "NetApp HDD"
+          ]
         },
         "SSD": {
           "name": "固态硬盘"
@@ -379,6 +502,68 @@
             "适配器": "Adapter/Converter",
             "热插拔": "Hot-swap/Hot-plug"
           }
+        },
+        {
+          "id": "hdd_008",
+          "title": "服务器硬盘接口与协议",
+          "title_en": "Drive Interfaces & Protocols",
+          "content": "理解硬盘接口与协议，有助于选择正确的硬盘和背板。",
+          "key_points": [
+            "SAS：双端口、企业级可靠性，支持多路径",
+            "SATA：成本低、兼容性好，但多用于轻负载",
+            "NVMe：基于PCIe，高IOPS和低延迟",
+            "U.2/U.3：企业级NVMe形态，支持热插拔",
+            "背板与线缆：SFF-8643/SFF-8654等接口",
+            "多协议背板：支持SAS/SATA/NVMe混合"
+          ],
+          "english_terms": {
+            "双端口": "Dual Port",
+            "多路径": "Multipath",
+            "协议": "Protocol",
+            "热插拔": "Hot-swap",
+            "背板": "Backplane"
+          }
+        },
+        {
+          "id": "hdd_009",
+          "title": "企业级SSD与耐久度",
+          "title_en": "Enterprise SSD & Endurance",
+          "content": "企业级SSD需要根据写入强度与寿命指标进行匹配。",
+          "key_points": [
+            "NAND类型：SLC/MLC/TLC/QLC影响寿命与性能",
+            "耐久度指标：TBW与DWPD是核心参数",
+            "写入放大：控制器与垃圾回收策略影响寿命",
+            "断电保护：PLP防止缓存数据丢失",
+            "用途分级：RI/MU/WI与业务场景匹配"
+          ],
+          "english_terms": {
+            "闪存": "NAND Flash",
+            "总写入量": "TBW (Total Bytes Written)",
+            "写入放大": "Write Amplification",
+            "断电保护": "PLP (Power Loss Protection)",
+            "耐久度": "Endurance"
+          }
+        },
+        {
+          "id": "hdd_010",
+          "title": "硬盘选型与RAID配置建议",
+          "title_en": "Drive Selection & RAID Guidance",
+          "content": "根据业务类型与RAID级别搭配硬盘，可平衡性能、容量与可靠性。",
+          "key_points": [
+            "性能型：数据库/虚拟化建议SAS 10K/15K或NVMe",
+            "容量型：备份/归档建议大容量SATA或NL-SAS",
+            "RAID建议：RAID10用于高性能，RAID6用于高容量高安全",
+            "热备盘：建议配置Hot Spare提升可用性",
+            "一致性：同型号/同容量硬盘更易维护",
+            "监控：SMART与厂商工具定期检查"
+          ],
+          "english_terms": {
+            "热备盘": "Hot Spare",
+            "一致性": "Homogeneous Drives",
+            "健康状态": "SMART Health",
+            "可用性": "Availability",
+            "归档": "Archival"
+          }
         }
       ]
     },
@@ -434,7 +619,10 @@
         "RAID_Card": "RAID卡",
         "HBA_Card": {
           "name": "HBA卡",
-          "types": ["Network Card", "FC Card"]
+          "types": [
+            "Network Card",
+            "FC Card"
+          ]
         }
       },
       "lessons": [
@@ -533,6 +721,123 @@
             "存储区域网络": "SAN (Storage Area Network)",
             "光纤交换机": "FC Switch",
             "端口": "Port"
+          }
+        },
+        {
+          "id": "raid_003",
+          "title": "RAID缓存与写入策略",
+          "title_en": "RAID Cache & Write Policies",
+          "content": "RAID卡缓存策略对性能和数据安全影响显著。",
+          "key_points": [
+            "Write Back：性能高，但需BBU/FBWC保护",
+            "Write Through：写入更安全但性能较低",
+            "Read Ahead：顺序读场景提升性能",
+            "缓存大小：512MB/1GB/4GB等",
+            "CacheVault：部分品牌使用超级电容保护缓存"
+          ],
+          "english_terms": {
+            "写回": "Write Back",
+            "写通": "Write Through",
+            "预读": "Read Ahead",
+            "缓存保护": "Cache Protection",
+            "超级电容": "Supercapacitor"
+          }
+        },
+        {
+          "id": "raid_004",
+          "title": "RAID卡 vs HBA卡",
+          "title_en": "RAID Controller vs HBA",
+          "content": "RAID卡适合需要硬件RAID与缓存加速的场景，HBA更适合直通与软件RAID。",
+          "key_points": [
+            "RAID卡：硬件阵列、缓存加速、管理功能强",
+            "HBA卡：直通模式、低延迟、配合ZFS/CEPH",
+            "混合阵列：部分卡支持HBA+RAID混合模式",
+            "NVMe RAID：部分高端卡支持硬件NVMe RAID",
+            "成本：RAID卡通常价格更高"
+          ],
+          "english_terms": {
+            "硬件RAID": "Hardware RAID",
+            "软件RAID": "Software RAID",
+            "直通": "Pass-through",
+            "混合模式": "Mixed Mode",
+            "阵列管理": "Array Management"
+          }
+        },
+        {
+          "id": "raid_005",
+          "title": "RAID卡接口与线缆",
+          "title_en": "RAID Card Connectors & Cables",
+          "content": "正确选择接口与线缆可避免兼容问题并保证性能。",
+          "key_points": [
+            "Mini-SAS：SFF-8087常见于旧平台",
+            "Mini-SAS HD：SFF-8643/8644用于12G平台",
+            "内部/外部连接：需区分外置阵列与机箱背板",
+            "线缆长度与质量：影响信号完整性",
+            "注意反向线缆与直通线缆区别"
+          ],
+          "english_terms": {
+            "Mini-SAS": "Mini-SAS",
+            "信号完整性": "Signal Integrity",
+            "背板连接": "Backplane Connection",
+            "外置存储": "External Enclosure"
+          }
+        },
+        {
+          "id": "hba_002",
+          "title": "HBA模式：IT vs IR",
+          "title_en": "HBA Modes: IT vs IR",
+          "content": "HBA卡常见两种固件模式，影响磁盘管理方式。",
+          "key_points": [
+            "IT模式：直通所有磁盘，适合ZFS/CEPH",
+            "IR模式：支持简单RAID，但功能有限",
+            "刷固件：需匹配芯片型号与厂商版本",
+            "稳定性：IT模式通常更适合存储系统",
+            "典型芯片：LSI/Broadcom 2008/3008系列"
+          ],
+          "english_terms": {
+            "IT模式": "Initiator Target (IT) Mode",
+            "IR模式": "Integrated RAID (IR) Mode",
+            "固件": "Firmware",
+            "刷固件": "Firmware Flash"
+          }
+        },
+        {
+          "id": "hba_003",
+          "title": "FC HBA与SAN基础",
+          "title_en": "FC HBA & SAN Fundamentals",
+          "content": "FC HBA常用于企业SAN架构，需要理解WWN与分区策略。",
+          "key_points": [
+            "WWN识别：每张卡有唯一WWN用于SAN管理",
+            "Zoning：分区管理确保安全与性能",
+            "速率协商：8/16/32Gbps自动协商",
+            "多路径：双HBA冗余提升可用性",
+            "光模块：LC接口、SR/LR光模块选择"
+          ],
+          "english_terms": {
+            "世界范围名称": "WWN (World Wide Name)",
+            "分区": "Zoning",
+            "多路径": "Multipathing",
+            "光模块": "Optical Transceiver"
+          }
+        },
+        {
+          "id": "hba_004",
+          "title": "HBA兼容性与扩展建议",
+          "title_en": "HBA Compatibility & Expansion",
+          "content": "HBA选型需关注插槽带宽、背板协议与扩展性。",
+          "key_points": [
+            "PCIe版本：PCIe 3.0/4.0/5.0决定带宽",
+            "通道数：8i/16i/4e等影响连接数量",
+            "扩展器：SAS Expander可扩展磁盘数量",
+            "驱动与OS：确保操作系统支持驱动版本",
+            "与背板协议匹配：SAS背板不支持NVMe"
+          ],
+          "english_terms": {
+            "扩展器": "SAS Expander",
+            "通道数": "Ports/Lanes",
+            "驱动": "Driver",
+            "带宽": "Bandwidth",
+            "协议匹配": "Protocol Compatibility"
           }
         }
       ]
