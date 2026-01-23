@@ -309,6 +309,12 @@ body {
   font-size: 1.5rem;
 }
 
+.quick-tip {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
 /* Progress Bars */
 .progress-bars {
   display: flex;

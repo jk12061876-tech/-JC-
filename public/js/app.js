@@ -186,7 +186,8 @@ function renderCategoryProgress() {
   const categoryData = [
     { name: '服务器产品', key: 'server_products' },
     { name: '外贸练习', key: 'foreign_trade' },
-    { name: '阿里国际站', key: 'alibaba_operation' }
+    { name: '阿里国际站', key: 'alibaba_operation' },
+    { name: '英语口语', key: 'english_speaking' }
   ];
 
   let html = '';
@@ -217,6 +218,7 @@ function renderAllTabs() {
   renderServerProducts();
   renderForeignTrade();
   renderAlibabaOps();
+  renderEnglishSpeaking();
   renderAllLessons();
 }
 
@@ -233,6 +235,11 @@ function renderForeignTrade() {
 function renderAlibabaOps() {
   const lessons = allLessons.filter(l => l.category === 'alibaba_operation');
   renderLessonsGrid('alibabaOpsLessons', lessons);
+}
+
+function renderEnglishSpeaking() {
+  const lessons = allLessons.filter(l => l.category === 'english_speaking');
+  renderLessonsGrid('englishSpeakingLessons', lessons);
 }
 
 function renderAllLessons() {
@@ -295,7 +302,10 @@ function searchLessons() {
   const filtered = allLessons.filter(lesson =>
     lesson.title.toLowerCase().includes(query) ||
     (lesson.content && lesson.content.toLowerCase().includes(query)) ||
-    lesson.subcategory.toLowerCase().includes(query)
+    lesson.subcategory.toLowerCase().includes(query) ||
+    (lesson.vocab_focus && lesson.vocab_focus.join(' ').toLowerCase().includes(query)) ||
+    (lesson.dialogue_us && lesson.dialogue_us.toLowerCase().includes(query)) ||
+    (lesson.dialogue_au && lesson.dialogue_au.toLowerCase().includes(query))
   );
 
   let html = '';
@@ -346,6 +356,24 @@ async function openLesson(lessonId) {
     `;
   }
 
+  if (lesson.vocab_focus) {
+    html += `
+      <div class="lesson-key-points">
+        <h4>3000词核心高频词</h4>
+        <p>${lesson.vocab_focus.join(' · ')}</p>
+      </div>
+    `;
+  }
+
+  if (lesson.accent_notes) {
+    html += `
+      <div class="practice-box">
+        <h4>口音提示</h4>
+        <p>${lesson.accent_notes}</p>
+      </div>
+    `;
+  }
+
   if (lesson.english_terms) {
     html += `
       <div class="english-terms">
@@ -368,6 +396,17 @@ async function openLesson(lessonId) {
         ${lesson.practice_scenario.best_answer ? `<p><strong>参考答案:</strong> ${lesson.practice_scenario.best_answer}</p>` : ''}
       </div>
     `;
+  }
+
+  if (lesson.dialogue_us || lesson.dialogue_au) {
+    html += `<div class="template-box"><h4>场景对话</h4>`;
+    if (lesson.dialogue_us) {
+      html += `<p><strong>美式:</strong></p><pre>${lesson.dialogue_us}</pre>`;
+    }
+    if (lesson.dialogue_au) {
+      html += `<p><strong>澳洲:</strong></p><pre>${lesson.dialogue_au}</pre>`;
+    }
+    html += `</div>`;
   }
 
   // Templates
@@ -474,6 +513,8 @@ function updateSettingsCheckboxes() {
     settings.enabledCategories?.includes('foreign_trade');
   document.getElementById('cat_alibaba_operation').checked =
     settings.enabledCategories?.includes('alibaba_operation');
+  document.getElementById('cat_english_speaking').checked =
+    settings.enabledCategories?.includes('english_speaking');
   document.getElementById('notificationEnabled').checked = settings.notificationEnabled;
   document.getElementById('soundEnabled').checked = settings.soundEnabled;
 }
@@ -488,6 +529,9 @@ async function saveSettings() {
   }
   if (document.getElementById('cat_alibaba_operation').checked) {
     enabledCategories.push('alibaba_operation');
+  }
+  if (document.getElementById('cat_english_speaking').checked) {
+    enabledCategories.push('english_speaking');
   }
 
   settings.enabledCategories = enabledCategories;
