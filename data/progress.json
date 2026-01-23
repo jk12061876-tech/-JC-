@@ -2,7 +2,8 @@
   "currentLessonIndex": {
     "server_products": 0,
     "foreign_trade": 0,
-    "alibaba_operation": 0
+    "alibaba_operation": 0,
+    "english_speaking": 0
   },
   "completedLessons": [],
   "lastPushTime": null,

@@ -22,11 +22,12 @@ const PROGRESS_FILE = path.join(DATA_DIR, 'progress.json');
 const serverProducts = require('./data/server-products.json');
 const foreignTrade = require('./data/foreign-trade.json');
 const alibabaOperation = require('./data/alibaba-operation.json');
+const englishSpeaking = require('./data/english-speaking.json');
 
 // Initialize settings
 let settings = {
   pushTimes: ['09:00', '14:00', '19:00'], // 默认推送时间
-  enabledCategories: ['server_products', 'foreign_trade', 'alibaba_operation'],
+  enabledCategories: ['server_products', 'foreign_trade', 'alibaba_operation', 'english_speaking'],
   notificationEnabled: true,
   browserNotification: true,
   soundEnabled: true
@@ -93,7 +94,7 @@ function saveProgress() {
 
 // Initialize progress tracking
 function initializeProgress() {
-  const categories = ['server_products', 'foreign_trade', 'alibaba_operation'];
+  const categories = ['server_products', 'foreign_trade', 'alibaba_operation', 'english_speaking'];
   categories.forEach(cat => {
     progress.currentLessonIndex[cat] = 0;
   });
@@ -121,6 +122,13 @@ function countTotalLessons() {
 
   // Alibaba operation lessons
   Object.values(alibabaOperation.modules).forEach(module => {
+    if (module.lessons) {
+      count += module.lessons.length;
+    }
+  });
+
+  // English speaking lessons
+  Object.values(englishSpeaking.modules).forEach(module => {
     if (module.lessons) {
       count += module.lessons.length;
     }
@@ -171,6 +179,21 @@ function getAllLessons() {
           ...lesson,
           category: 'alibaba_operation',
           categoryName: '阿里国际站运营',
+          subcategory: module.name,
+          subcategoryEn: module.name_en
+        });
+      });
+    }
+  });
+
+  // English speaking
+  Object.entries(englishSpeaking.modules).forEach(([key, module]) => {
+    if (module.lessons) {
+      module.lessons.forEach(lesson => {
+        lessons.push({
+          ...lesson,
+          category: 'english_speaking',
+          categoryName: '英语口语输入积累',
           subcategory: module.name,
           subcategoryEn: module.name_en
         });
@@ -428,6 +451,16 @@ app.get('/api/categories', (req, res) => {
       name: '阿里国际站运营',
       name_en: 'Alibaba Operation',
       subcategories: Object.entries(alibabaOperation.modules).map(([key, value]) => ({
+        key,
+        name: value.name,
+        name_en: value.name_en,
+        lessonCount: value.lessons ? value.lessons.length : 0
+      }))
+    },
+    english_speaking: {
+      name: '英语口语输入积累',
+      name_en: 'English Speaking Input',
+      subcategories: Object.entries(englishSpeaking.modules).map(([key, value]) => ({
         key,
         name: value.name,
         name_en: value.name_en,

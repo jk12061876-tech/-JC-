@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JC 学习推送系统 - 服务器产品 & 外贸 & 阿里国际站</title>
+  <title>JC 学习推送系统 - 服务器产品 & 外贸 & 阿里国际站 & 英语口语</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
 </head>
@@ -53,6 +53,7 @@
         <button class="tab-btn" data-tab="server-products">服务器产品</button>
         <button class="tab-btn" data-tab="foreign-trade">外贸练习</button>
         <button class="tab-btn" data-tab="alibaba-ops">阿里国际站</button>
+        <button class="tab-btn" data-tab="english-speaking">英语口语</button>
         <button class="tab-btn" data-tab="all-lessons">全部课程</button>
       </nav>
 
@@ -91,7 +92,12 @@
                     <span class="quick-icon">🏪</span>
                     <span>阿里国际站</span>
                   </a>
+                  <a href="#" class="quick-link" onclick="switchTab('english-speaking')">
+                    <span class="quick-icon">🗣️</span>
+                    <span>英语口语输入</span>
+                  </a>
                 </div>
+                <p class="quick-tip">iPhone 添加到主屏幕：Safari → 分享 → 添加到主屏幕</p>
               </div>
             </div>
 
@@ -138,6 +144,17 @@
             <p>自然流量提升、搜索排名优化、产品优化、等级提升</p>
           </div>
           <div class="lessons-grid" id="alibabaOpsLessons">
+            <!-- Lessons will be inserted here -->
+          </div>
+        </div>
+
+        <!-- English Speaking Tab -->
+        <div class="tab-pane" id="english-speaking">
+          <div class="category-header">
+            <h2>英语口语输入积累</h2>
+            <p>围绕3000核心词汇，提供美式/澳洲口语输入与场景练习</p>
+          </div>
+          <div class="lessons-grid" id="englishSpeakingLessons">
             <!-- Lessons will be inserted here -->
           </div>
         </div>
@@ -206,6 +223,10 @@
               <label class="checkbox-label">
                 <input type="checkbox" id="cat_alibaba_operation" checked>
                 <span>阿里国际站运营</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="cat_english_speaking" checked>
+                <span>英语口语输入积累</span>
               </label>
             </div>
           </div>

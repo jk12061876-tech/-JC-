@@ -1,0 +1,320 @@
+{
+  "modules": {
+    "core_3000": {
+      "name": "3000词核心输入",
+      "name_en": "Core 3000 Word Input",
+      "lessons": [
+        {
+          "id": "es_core_001",
+          "title": "高频动词：日常动作与生活节奏",
+          "title_en": "High-frequency verbs: daily actions",
+          "content": "围绕3000核心词汇里的动词，先把‘能开口就能用’的动作词练熟。",
+          "key_points": [
+            "用短句循环：I need to… / I want to… / I have to…",
+            "把动词放进‘今天的时间线’：早上/中午/晚上",
+            "同义替换：start/begin, buy/get, fix/repair"
+          ],
+          "vocab_focus": ["get", "make", "take", "go", "come", "leave", "start", "finish", "need", "want", "decide", "plan", "check", "order", "pick", "drop", "drive", "walk", "eat", "sleep"],
+          "practice_scenario": {
+            "scenario": "用10句描述你今天的动作，从起床到睡觉。",
+            "best_answer": "I got up at 6, made coffee, checked emails, drove to work, grabbed lunch, finished reports, picked up groceries, cooked dinner, watched a show, and went to bed."
+          }
+        },
+        {
+          "id": "es_core_002",
+          "title": "高频名词：人、事、物、时间",
+          "title_en": "High-frequency nouns: people, things, time",
+          "content": "用3000词中的高频名词搭出‘最常说的20个名词块’。",
+          "key_points": [
+            "名词+限定词：a / the / my / this",
+            "常见搭配：on time, in the morning, at work",
+            "让名词带画面：place + action"
+          ],
+          "vocab_focus": ["time", "day", "week", "place", "person", "team", "job", "home", "phone", "email", "meeting", "price", "idea", "plan", "problem", "solution", "order", "ticket", "chance", "goal"],
+          "practice_scenario": {
+            "scenario": "用5个名词描述你的工作日。",
+            "best_answer": "My day is a mix of emails, meetings, tasks, deadlines, and quick breaks."
+          }
+        },
+        {
+          "id": "es_core_003",
+          "title": "高频形容词：描述感受与状态",
+          "title_en": "High-frequency adjectives: feelings & states",
+          "content": "口语最常用的形容词要能快速说出‘感觉+原因’。",
+          "key_points": [
+            "结构：I feel + adj + because…",
+            "少用高级词，多用高频词",
+            "常见二选一：good/bad, easy/hard"
+          ],
+          "vocab_focus": ["good", "bad", "busy", "free", "ready", "tired", "hungry", "late", "early", "safe", "cheap", "expensive", "simple", "hard", "easy", "clean", "messy", "quiet", "loud", "happy"],
+          "practice_scenario": {
+            "scenario": "用3句表达你的状态并说明原因。",
+            "best_answer": "I feel busy because I have two deadlines. I’m a bit tired because I stayed up. I’m happy because the client said yes."
+          }
+        },
+        {
+          "id": "es_core_004",
+          "title": "高频副词与时间词",
+          "title_en": "Adverbs & time words",
+          "content": "让表达更自然的关键是副词：usually, just, already。",
+          "key_points": [
+            "位置：助动词后或句末",
+            "用频率词刻画习惯",
+            "用时间词串起故事"
+          ],
+          "vocab_focus": ["usually", "often", "sometimes", "rarely", "already", "just", "still", "soon", "later", "early", "yesterday", "today", "tomorrow", "now", "then", "right away", "next", "last", "every", "always"],
+          "practice_scenario": {
+            "scenario": "用频率副词描述你的学习习惯。",
+            "best_answer": "I usually practice in the morning, sometimes at night, and I rarely skip a day."
+          }
+        },
+        {
+          "id": "es_core_005",
+          "title": "核心连词与转折",
+          "title_en": "Core connectors & contrast",
+          "content": "连接词让你的句子更流畅：because, so, but, although。",
+          "key_points": [
+            "Because… so… 不能同时出现",
+            "用but/though转折更口语",
+            "用so做自然结尾"
+          ],
+          "vocab_focus": ["because", "so", "but", "and", "or", "though", "although", "if", "when", "while", "until", "before", "after", "since", "as", "unless", "once", "then", "also", "plus"],
+          "practice_scenario": {
+            "scenario": "用3个连接词串一段话。",
+            "best_answer": "I stayed late because the report was due, but I finished it, so I feel relieved."
+          }
+        },
+        {
+          "id": "es_core_006",
+          "title": "口语高频短语块",
+          "title_en": "High-frequency spoken chunks",
+          "content": "把词变成块，才像地道口语。",
+          "key_points": [
+            "先背短语，再换名词",
+            "用短语开头：The thing is…",
+            "用短语收尾：That works for me"
+          ],
+          "vocab_focus": ["kind of", "a bit", "a lot", "right now", "at the moment", "the thing is", "to be honest", "for now", "no worries", "that works", "sounds good", "make sense", "hang on", "not really", "I mean", "you know", "I guess", "let me check", "by the way", "all set"],
+          "practice_scenario": {
+            "scenario": "用3个短语块描述你对一件事的看法。",
+            "best_answer": "To be honest, I’m kind of busy right now, but I guess we can move it to tomorrow."
+          }
+        }
+      ]
+    },
+    "daily_us": {
+      "name": "美式日常口语",
+      "name_en": "American Daily English",
+      "lessons": [
+        {
+          "id": "es_us_001",
+          "title": "美式打招呼与寒暄",
+          "title_en": "US greetings & small talk",
+          "content": "美式口语偏直接、节奏快，喜欢用轻松的开场。",
+          "key_points": [
+            "Hey/Hi + 名字",
+            "How’s it going? / What’s up?",
+            "回答更轻松：Pretty good / Not bad"
+          ],
+          "dialogue_us": "A: Hey, how’s it going?\nB: Pretty good. Busy day. You?\nA: Same here. Just trying to keep up.",
+          "accent_notes": "美式‘t’常轻读：water≈‘wa-der’",
+          "vocab_focus": ["what’s up", "how’s it going", "pretty good", "not bad", "same here", "keep up", "long time", "good to see you"]
+        },
+        {
+          "id": "es_us_002",
+          "title": "美式点餐：咖啡店",
+          "title_en": "US ordering: coffee shop",
+          "content": "美式点餐简洁直接，偏好‘尺寸+品类+加料’。",
+          "key_points": [
+            "Can I get a …?",
+            "尺寸：small/medium/large",
+            "加料：with oat milk / no sugar"
+          ],
+          "dialogue_us": "A: Hi, can I get a medium latte with oat milk?\nB: Sure. Anything else?\nA: That’s it.",
+          "vocab_focus": ["latte", "oat milk", "no sugar", "to go", "for here", "medium", "add", "that’s it"]
+        },
+        {
+          "id": "es_us_003",
+          "title": "美式约时间：快速确认",
+          "title_en": "US scheduling: quick confirm",
+          "content": "美式沟通偏效率，确认时间时常用短句。",
+          "key_points": [
+            "Does 3 pm work for you?",
+            "I can do … / I can’t make …",
+            "Let’s lock it in"
+          ],
+          "dialogue_us": "A: Does 3 pm work for you?\nB: I can do 3:30.\nA: Perfect. Let’s lock it in.",
+          "vocab_focus": ["work for you", "make it", "lock it in", "reschedule", "calendar"]
+        },
+        {
+          "id": "es_us_004",
+          "title": "美式购物与退换",
+          "title_en": "US shopping & returns",
+          "content": "美式退换话术强调原因与解决方案。",
+          "key_points": [
+            "I’d like to return this.",
+            "It doesn’t fit / it’s damaged",
+            "Could I get a refund?"
+          ],
+          "dialogue_us": "A: Hi, I’d like to return this. It doesn’t fit.\nB: No problem. Do you want a refund or exchange?\nA: A refund, please.",
+          "vocab_focus": ["return", "refund", "exchange", "receipt", "damaged", "doesn’t fit"]
+        },
+        {
+          "id": "es_us_005",
+          "title": "美式职场：进度更新",
+          "title_en": "US workplace: status update",
+          "content": "美式职场沟通讲结果导向，简洁汇报。",
+          "key_points": [
+            "Quick update: …",
+            "We’re on track",
+            "Next step is …"
+          ],
+          "dialogue_us": "A: Quick update: the draft is done.\nB: Great. Are we on track?\nA: Yes. Next step is review.",
+          "vocab_focus": ["quick update", "on track", "next step", "review", "deadline"]
+        }
+      ]
+    },
+    "daily_au": {
+      "name": "澳洲日常口语",
+      "name_en": "Australian Daily English",
+      "lessons": [
+        {
+          "id": "es_au_001",
+          "title": "澳洲打招呼：轻松随和",
+          "title_en": "AU greetings: relaxed tone",
+          "content": "澳洲口语更随和，常用缩写和俚语。",
+          "key_points": [
+            "How ya going?",
+            "No worries",
+            "Good on ya"
+          ],
+          "dialogue_au": "A: Hey mate, how ya going?\nB: Not bad, no worries. You?\nA: Good on ya, just cruising.",
+          "accent_notes": "澳洲口音更平缓，‘mate’是高频称呼",
+          "vocab_focus": ["mate", "how ya going", "no worries", "good on ya", "cruising"]
+        },
+        {
+          "id": "es_au_002",
+          "title": "澳洲点餐：咖啡与早餐",
+          "title_en": "AU ordering: coffee & brekkie",
+          "content": "澳洲咖啡文化浓，brekkie=breakfast。",
+          "key_points": [
+            "Can I grab a flat white?",
+            "For here, thanks",
+            "Anything else?"
+          ],
+          "dialogue_au": "A: Can I grab a flat white and a brekkie wrap?\nB: For here or takeaway?\nA: For here, thanks.",
+          "vocab_focus": ["flat white", "brekkie", "takeaway", "grab", "for here"]
+        },
+        {
+          "id": "es_au_003",
+          "title": "澳洲问路：街区表达",
+          "title_en": "AU directions: local streets",
+          "content": "澳洲口语里常用‘just’/‘straight’来弱化语气。",
+          "key_points": [
+            "Just head straight",
+            "Turn left at the lights",
+            "It’s on your right"
+          ],
+          "dialogue_au": "A: Excuse me, how do I get to the station?\nB: Just head straight, turn left at the lights, it’s on your right.",
+          "vocab_focus": ["head straight", "at the lights", "on your right", "station", "block"]
+        },
+        {
+          "id": "es_au_004",
+          "title": "澳洲社交：约咖啡",
+          "title_en": "AU social: grab a coffee",
+          "content": "澳洲人爱用‘grab’邀请对方。",
+          "key_points": [
+            "Wanna grab a coffee?",
+            "I’m keen",
+            "Let’s catch up"
+          ],
+          "dialogue_au": "A: Wanna grab a coffee later?\nB: Yeah, I’m keen. Let’s catch up after work.",
+          "vocab_focus": ["keen", "grab a coffee", "catch up", "after work", "later"]
+        },
+        {
+          "id": "es_au_005",
+          "title": "澳洲职场：轻松汇报",
+          "title_en": "AU workplace: relaxed update",
+          "content": "澳洲职场语气更轻松，但结构仍清晰。",
+          "key_points": [
+            "Quick one: …",
+            "We’re pretty much done",
+            "I’ll flick you the file"
+          ],
+          "dialogue_au": "A: Quick one: we’re pretty much done.\nB: Sweet. Can you flick me the file?\nA: Sure, I’ll send it now.",
+          "vocab_focus": ["quick one", "pretty much", "flick", "sweet", "send it"]
+        }
+      ]
+    },
+    "fluency_drills": {
+      "name": "口语流畅度训练",
+      "name_en": "Fluency Drills",
+      "lessons": [
+        {
+          "id": "es_flu_001",
+          "title": "连读与弱读：听起来更自然",
+          "title_en": "Linking & reductions",
+          "content": "把词连起来说，才像母语节奏。",
+          "key_points": [
+            "want to → wanna",
+            "going to → gonna",
+            "did you → didja"
+          ],
+          "practice_scenario": {
+            "scenario": "把3句写出来，再用连读读一遍。",
+            "best_answer": "Do you want to go? → D’you wanna go? / I’m going to call. → I’m gonna call."
+          },
+          "vocab_focus": ["wanna", "gonna", "gotta", "kinda", "sorta", "lemme", "gimme", "didja"]
+        },
+        {
+          "id": "es_flu_002",
+          "title": "口语填充词：让表达更自然",
+          "title_en": "Fillers for natural speech",
+          "content": "填充词不是废话，而是思考的节奏。",
+          "key_points": [
+            "Well… / Actually…",
+            "You know… / I mean…",
+            "Let me think…"
+          ],
+          "practice_scenario": {
+            "scenario": "回答一个问题时使用2个填充词。",
+            "best_answer": "Well, I mean, we could move it to Friday, you know?"
+          },
+          "vocab_focus": ["well", "actually", "you know", "I mean", "let me think", "basically", "honestly", "sort of"]
+        },
+        {
+          "id": "es_flu_003",
+          "title": "30秒故事法",
+          "title_en": "30-second story",
+          "content": "用3句话讲完一个小故事：开头-冲突-结果。",
+          "key_points": [
+            "开头：Yesterday, I…",
+            "冲突：But then…",
+            "结果：In the end…"
+          ],
+          "practice_scenario": {
+            "scenario": "讲一个迟到的小故事。",
+            "best_answer": "Yesterday I left home early, but then my bus broke down. In the end, I arrived 15 minutes late."
+          },
+          "vocab_focus": ["yesterday", "but then", "in the end", "late", "missed", "fixed", "finally", "luckily"]
+        },
+        {
+          "id": "es_flu_004",
+          "title": "口语常用反馈",
+          "title_en": "Natural responses",
+          "content": "学会回应比学会长句更重要。",
+          "key_points": [
+            "Sounds good / That works",
+            "No worries / All good",
+            "Got it / Makes sense"
+          ],
+          "practice_scenario": {
+            "scenario": "对3个提议做出自然回应。",
+            "best_answer": "Sounds good. That works for me. Got it, thanks!"
+          },
+          "vocab_focus": ["sounds good", "that works", "no worries", "all good", "got it", "makes sense", "sure thing", "perfect"]
+        }
+      ]
+    }
+  }
+}

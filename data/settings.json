@@ -1,6 +1,6 @@
 {
   "pushTimes": ["09:00", "14:00", "19:00"],
-  "enabledCategories": ["server_products", "foreign_trade", "alibaba_operation"],
+  "enabledCategories": ["server_products", "foreign_trade", "alibaba_operation", "english_speaking"],
   "notificationEnabled": true,
   "browserNotification": true,
   "soundEnabled": true
